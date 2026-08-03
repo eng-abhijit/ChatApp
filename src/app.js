@@ -25,6 +25,11 @@ app.use(
       directives: {
         ...helmet.contentSecurityPolicy.getDefaultDirectives(),
         "img-src": ["'self'", "data:", "https://res.cloudinary.com"],
+        // Default directive auto-upgrades every asset request to https,
+        // which breaks deployments served over plain http (no TLS/reverse
+        // proxy in front) - the browser tries and fails to reach the same
+        // port over TLS.
+        "upgrade-insecure-requests": null,
       },
     },
   }),
